@@ -1,10 +1,13 @@
 ﻿const DEFAULT_ERROR = "Xatolik yuz berdi, keyinroq urinib ko'ring";
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
+
+const buildUrl = (path) => (API_BASE_URL ? `${API_BASE_URL}${path}` : path);
 
 export async function sendAudio(file, endpoint) {
   const formData = new FormData();
   formData.append("file", file);
 
-  const response = await fetch(`/api/${endpoint}`, {
+  const response = await fetch(buildUrl(`/api/${endpoint}`), {
     method: "POST",
     body: formData
   });
@@ -24,7 +27,7 @@ export async function sendAudio(file, endpoint) {
 }
 
 export async function sendTextToGemini(text) {
-  const response = await fetch("/api/gemini", {
+  const response = await fetch(buildUrl("/api/gemini"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ text })

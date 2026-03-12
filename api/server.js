@@ -86,12 +86,13 @@ const safeJsonParse = (rawText) => {
 const readErrorMessage = async (response) => {
   try {
     const text = await response.text();
-    if (!text) return errorMessage;
+    const trimmed = (text || "").trim();
+    if (!trimmed) return errorMessage;
     try {
-      const parsed = JSON.parse(text);
+      const parsed = JSON.parse(trimmed);
       return parsed?.error || parsed?.message || errorMessage;
     } catch (err) {
-      return errorMessage;
+      return trimmed;
     }
   } catch (err) {
     return errorMessage;
@@ -168,13 +169,33 @@ const transcribeAudio = async (file) => {
     return await parseSttResponse(response);
   };
 
-  const primary = await sendWithField("file");
-  if (primary.text) {
+  let primary = null;
+  let primaryError = null;
+
+  try {
+    primary = await sendWithField("file");
+  } catch (err) {
+    primaryError = err;
+  }
+
+  if (primary?.text) {
     return primary;
   }
 
-  const fallback = await sendWithField("audio");
-  return fallback;
+  let fallback = null;
+  let fallbackError = null;
+
+  try {
+    fallback = await sendWithField("audio");
+  } catch (err) {
+    fallbackError = err;
+  }
+
+  if (fallback) {
+    return fallback;
+  }
+
+  throw fallbackError || primaryError || new Error(errorMessage);
 };
 
 const formatMenuList = () => MENU_ITEMS.map((item) => `- ${item.name}: ${item.price}`).join("\n");

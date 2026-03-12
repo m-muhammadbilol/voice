@@ -1,0 +1,86 @@
+﻿@import url("https://fonts.googleapis.com/css2?family=Sen:wght@400;600;800&family=Unbounded:wght@300;500;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --bg-start: #f6f3ee;
+  --bg-end: #f0e7ff;
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-strong: rgba(255, 255, 255, 0.92);
+  --text-main: #1b1a1f;
+  --text-muted: #5b5a68;
+  --accent: #ff8a3d;
+  --accent-2: #2c7dff;
+  --border: rgba(21, 18, 42, 0.12);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-start: #0f1224;
+  --bg-end: #192043;
+  --surface: rgba(18, 21, 40, 0.78);
+  --surface-strong: rgba(21, 24, 45, 0.92);
+  --text-main: #f6f4ff;
+  --text-muted: #b7b0d0;
+  --accent: #ffb057;
+  --accent-2: #6cc4ff;
+  --border: rgba(220, 215, 255, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Sen", sans-serif;
+  background: radial-gradient(circle at top, var(--bg-start), var(--bg-end));
+  color: var(--text-main);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 26px 26px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.title-font {
+  font-family: "Unbounded", sans-serif;
+}
+
+.card-surface {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+}
+
+.card-strong {
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.button-accent {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  color: #0b0b0f;
+}
+
+.button-outline {
+  border: 1px solid var(--border);
+}
+
+.glow {
+  box-shadow: 0 0 45px rgba(255, 178, 92, 0.35);
+}
